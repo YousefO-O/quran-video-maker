@@ -1,7 +1,6 @@
 const textControlsDiv = document.querySelector("#text-controls");
 import createTitleClip from "../createTitleClip.js";
 import { addTitleClip } from "../video-xml-controller.js";
-import { quranDoc } from "../quran-doc.js";
 const addedTextDiv = document.querySelector("#added-text-container");
 const addTitleClipButton = document.querySelector("#add-title-clip");
 addTitleClipButton.addEventListener("click", async () => {

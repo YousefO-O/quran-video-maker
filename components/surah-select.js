@@ -1,32 +1,34 @@
 const ayatDiv = document.querySelector("#ayat");
-import { quranDoc } from "../quran-doc.js";
+import { surahData } from "../surah-data.js";
 const surahSelect = document.querySelector("#surah-select");
-const surahs = [...quranDoc.querySelector("quran").children];
+const surahNames = surahData.surahNames;
 
 surahSelect.addEventListener("change", (event) => {
   loadSurah(Number(event.target.value));
 });
 
 function loadSurah(surahIndex) {
-  if (surahIndex === 0) {
+  if (surahIndex === -1) {
     ayatDiv.replaceChildren("");
     return;
   }
   ayatDiv.replaceChildren("");
-  const surah = quranDoc.querySelector(`quran > sura:nth-child(${surahIndex})`);
-  const ayatXML = [...surah.children];
-  ayatXML.forEach((ayah) => {
+  const ayat = surahData.surahAyat[surahIndex];
+  ayat.forEach((ayah) => {
+    console.log(ayah);
     const element = document.createElement("p");
-    element.textContent = ayah.attributes.text.value;
+    const ayahNumber = surahData.surahAyat[surahIndex].indexOf(ayah) + 1;
+    console.log(ayahNumber);
+    element.textContent = `${ayah.slice(0, ayah.length - 2)} ${ayahNumber}`;
     ayatDiv.appendChild(element);
   });
 }
 
 function loadSurahOptions() {
-  surahs.forEach((surah) => {
+  surahNames.arabic.forEach((surah, index) => {
     const surahOption = document.createElement("option");
-    surahOption.textContent = surah.attributes.name.value;
-    surahOption.value = Number(surah.attributes.index.value);
+    surahOption.textContent = surah;
+    surahOption.value = index;
     surahSelect.appendChild(surahOption);
   });
 }
