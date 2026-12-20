@@ -4,13 +4,8 @@ import { addTitleClip } from "../video-xml-controller.js";
 const addedTextDiv = document.querySelector("#added-text-container");
 const addTitleClipButton = document.querySelector("#add-title-clip");
 addTitleClipButton.addEventListener("click", async () => {
-  const selectedText = document.getSelection();
-  if (!selectedText.anchorNode) return;
-  const titleClip = await createTitleClip(
-    selectedText.anchorNode.textContent,
-    "Noto Sans",
-    "32",
-  );
+  const selectedText = document.getSelection().toString();
+  const titleClip = await createTitleClip(selectedText, "Noto Sans", "32");
   const titleClipContainer = document.createElement("article");
   titleClipContainer.classList.add("title-clip-container");
   const contentDisplay = document.createElement("p");
