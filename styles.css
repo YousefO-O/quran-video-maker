@@ -1,0 +1,12 @@
+@font-face {
+  font-family: "kfgqpc_hafs_uthmanic__scripRg";
+  src:
+    url("./assets/uthmanic_hafs_v20-webfont.woff2") format("woff2"),
+    url("./assets/uthmanic_hafs_v20-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+#ayat {
+  font-family: "kfgqpc_hafs_uthmanic__scripRg";
+}
