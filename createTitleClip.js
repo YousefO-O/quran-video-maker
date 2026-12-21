@@ -14,7 +14,7 @@ export default async function createTitleClip(text, font, fontSize) {
   const titleClip = document.createElement("span");
   titleClip.textContent = text;
   titleClip.style.fontFamily = font;
-  titleClip.style.fontSize = fontSize;
+  titleClip.style.fontSize = `${fontSize}px`;
   // Add element to dom so that calculations work
   document.documentElement.appendChild(titleClip);
   const boundRect = titleClip.getBoundingClientRect();
@@ -22,8 +22,8 @@ export default async function createTitleClip(text, font, fontSize) {
   const titleClipHeight = Math.round(boundRect.height);
   const canvasHeight = 1920;
   const canvasWidth = 1080;
-  const positionX = Math.round(canvasWidth / 2 - titleClipWidth);
-  const positionY = Math.round(canvasHeight / 2 - titleClipHeight);
+  const positionX = Math.round(canvasWidth / 2 - titleClipWidth / 2);
+  const positionY = Math.round(canvasHeight / 2 - titleClipHeight / 2);
   document.documentElement.removeChild(titleClip);
 
   return `
