@@ -1,12 +1,13 @@
-import { getTitleClipsLength } from "./video-xml-controller.js";
-
-export default async function createTitleClip(text, font, fontSize) {
+export default async function createTitleClip(
+  text,
+  font,
+  fontSize,
+  producerNumber,
+) {
   const encoder = new TextEncoder();
   const data = encoder.encode(text);
-  console.log(data);
   const buffer = await crypto.subtle.digest("SHA-256", data);
   const textSHA256 = new Uint8Array(buffer).toHex();
-  console.log(textSHA256);
   const uniqueId = crypto.randomUUID();
   const controlUUID = crypto.randomUUID();
   const fileHash = crypto.randomUUID().replaceAll("-", "");
@@ -24,10 +25,10 @@ export default async function createTitleClip(text, font, fontSize) {
   const canvasWidth = 1080;
   const positionX = canvasWidth / 2 - titleClipWidth / 2;
   const positionY = canvasHeight / 2 - titleClipHeight / 2;
-  // document.documentElement.removeChild(titleClip);
+  document.documentElement.removeChild(titleClip);
 
   return `
-    <producer id="producer${getTitleClipsLength() + 1}" in="00:00:00.000" out="00:00:04.967">
+    <producer id="producer${producerNumber}" in="00:00:00.000" out="00:00:04.967">
         <property name="length">150</property>
         <property name="eof">continue</property>
         <property name="resource"/>
@@ -36,7 +37,7 @@ export default async function createTitleClip(text, font, fontSize) {
         <property name="seekable">1</property>
         <property name="mlt_service">kdenlivetitle</property>
         <property name="kdenlive:duration">00:00:05:00</property>
-        <property name="kdenlive:clipname">titleClip(${getTitleClipsLength() + 1})</property>
+        <property name="kdenlive:clipname">titleClip(${producerNumber})</property>
         <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="150" height="1920" out="149" width="1080">
          &lt;item type="QGraphicsTextItem" z-index="0">
   &lt;position x="${positionX}" y="${positionY}">
