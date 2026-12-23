@@ -13,11 +13,14 @@ export default async function createTitleClip(
   const fileHash = crypto.randomUUID().replaceAll("-", "");
 
   const titleClip = document.createElement("span");
+
   titleClip.textContent = text;
   titleClip.style.fontFamily = font;
   titleClip.style.fontSize = `${fontSize}px`;
   // Add element to dom so that calculations work
   document.documentElement.appendChild(titleClip);
+  const lineBreak = document.createElement("br");
+  document.documentElement.appendChild(lineBreak);
   const boundRect = titleClip.getBoundingClientRect();
   const titleClipWidth = boundRect.width;
   const titleClipHeight = boundRect.height;
@@ -26,6 +29,7 @@ export default async function createTitleClip(
   const positionX = canvasWidth / 2 - titleClipWidth / 2;
   const positionY = canvasHeight / 2 - titleClipHeight / 2;
   document.documentElement.removeChild(titleClip);
+  document.documentElement.removeChild(lineBreak);
 
   return `
     <producer id="producer${producerNumber}" in="00:00:00.000" out="00:00:04.967">
