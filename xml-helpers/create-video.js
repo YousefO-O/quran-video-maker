@@ -1,13 +1,6 @@
 import { getTitleClips } from "../video-xml-controller.js";
 import createTitleClip from "./create-title-clip.js";
-
-function getEntries(titleClips) {
-  const entries = titleClips.map(
-    (clip, index) =>
-      `<entry in="00:00:00.000" out="00:00:04.967" producer="producer${index + 1}"></entry>`,
-  );
-  return entries;
-}
+import createEntries from "./create-entries.js";
 
 export async function createVideoXML() {
   const titleClips = getTitleClips();
@@ -16,9 +9,13 @@ export async function createVideoXML() {
   const titleClipsXML = await Promise.all(
     titleClips.map(
       async (clip, index) =>
-        await createTitleClip(clip.text, clip.font, clip.fontSize, index + 1),
+        await createTitleClip(clip.text, clip.font, clip.fontSize, index + 1, {
+          width: 1080,
+          height: 1920,
+        }),
     ),
   );
+  const entries = createEntries(titleClipsXML, 1);
   const projectXML = `<?xml version='1.0' encoding='utf-8'?>
   <mlt LC_NUMERIC="C" producer="main_bin" version="7.43.0">
     ${titleClipsXML}
@@ -61,7 +58,7 @@ export async function createVideoXML() {
   
   </tractor>
   <playlist id="playlist4">
-  ${getEntries(titleClipsXML)}
+  ${entries}
   </playlist>
   <playlist id="playlist5"/>
   <tractor id="tractor2" in="00:00:00.000">
@@ -118,7 +115,7 @@ export async function createVideoXML() {
 
     <!-- Removing this will return: "Couldn't recover corrupted file and create a new project" -->
     <property name="xml_retain">1</property>
-    ${getEntries(titleClipsXML)}
+    ${entries}
 
   <!-- Removing this will also cause the file not to load and create a blank new project. -->
     <entry in="00:00:00.000" out="00:00:00.000" producer="tractor4"/>

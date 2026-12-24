@@ -3,6 +3,7 @@ export default async function createTitleClip(
   font,
   fontSize,
   producerNumber,
+  canvas,
 ) {
   const encoder = new TextEncoder();
   const data = encoder.encode(text);
@@ -24,10 +25,8 @@ export default async function createTitleClip(
   const boundRect = titleClip.getBoundingClientRect();
   const titleClipWidth = boundRect.width;
   const titleClipHeight = boundRect.height;
-  const canvasHeight = 1920;
-  const canvasWidth = 1080;
-  const positionX = canvasWidth / 2 - titleClipWidth / 2;
-  const positionY = canvasHeight / 2 - titleClipHeight / 2;
+  const positionX = canvas.width / 2 - titleClipWidth / 2;
+  const positionY = canvas.height / 2 - titleClipHeight / 2;
   document.documentElement.removeChild(titleClip);
   document.documentElement.removeChild(lineBreak);
 
@@ -42,7 +41,7 @@ export default async function createTitleClip(
         <property name="mlt_service">kdenlivetitle</property>
         <property name="kdenlive:duration">00:00:05:00</property>
         <property name="kdenlive:clipname">titleClip(${producerNumber})</property>
-        <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="150" height="1920" out="149" width="1080">
+        <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="150" height="${canvas.height}" out="149" width="${canvas.width}">
          &lt;item type="QGraphicsTextItem" z-index="0">
   &lt;position x="${positionX}" y="${positionY}">
    &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
@@ -64,8 +63,8 @@ li.checked::marker { content: "\\2612"; }
    &lt;richtext-gradients characters="${text.length}" text-sha256="${textSHA256}" units="utf16" version="1"/>
   &lt;/content>
  &lt;/item>
- &lt;startviewport rect="0,0,1080,1920"/>
- &lt;endviewport rect="0,0,1080,1920"/>
+ &lt;startviewport rect="0,0,${canvas.width},${canvas.height}"/>
+ &lt;endviewport rect="0,0,${canvas.width},${canvas.height}"/>
  &lt;background color="0,0,0,0"/>
 &lt;/kdenlivetitle>
         </property>
@@ -75,7 +74,7 @@ li.checked::marker { content: "\\2612"; }
         <property name="kdenlive:uniqueId">{${uniqueId}}</property>
         <property name="force_reload">1</property>
         <property name="kdenlive:file_hash">${fileHash}</property>
-        <property name="meta.media.width">1080</property>
-        <property name="meta.media.height">1920</property>
+        <property name="meta.media.width">${canvas.width}</property>
+        <property name="meta.media.height">${canvas.height}</property>
     </producer>`;
 }
