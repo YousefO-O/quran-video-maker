@@ -7,12 +7,13 @@ const addTitleClipButton = document.querySelector("#add-title-clip");
 const quranFont = "KFGQPC HAFS Uthmanic Script";
 
 addTitleClipButton.addEventListener("click", async () => {
+  const selectedText = document.getSelection().toString();
+  if (selectedText.length === 0) return;
   const useQuranFont = document.querySelector(
     "#use-quran-font-checkbox",
   ).checked;
   const font = useQuranFont ? quranFont : "Noto Kufi Arabic";
   const fontSize = useQuranFont ? "80" : "65";
-  const selectedText = document.getSelection().toString();
   const titleClip = { text: selectedText, font, fontSize };
   const titleClipContainer = document.createElement("article");
   titleClipContainer.classList.add("title-clip-container");
