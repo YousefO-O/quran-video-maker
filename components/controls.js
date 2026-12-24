@@ -1,8 +1,11 @@
-const textControlsDiv = document.querySelector("#text-controls");
 import { addTitleClip } from "../video-xml-controller.js";
+import { createVideoXML } from "../xml-helpers/create-video.js";
+import { saveChangesToFile } from "../video-xml-controller.js";
+
 const addedTextDiv = document.querySelector("#added-text-container");
 const addTitleClipButton = document.querySelector("#add-title-clip");
 const quranFont = "KFGQPC HAFS Uthmanic Script";
+
 addTitleClipButton.addEventListener("click", async () => {
   const useQuranFont = document.querySelector(
     "#use-quran-font-checkbox",
@@ -18,4 +21,12 @@ addTitleClipButton.addEventListener("click", async () => {
   titleClipContainer.appendChild(contentDisplay);
   addedTextDiv.appendChild(titleClipContainer);
   addTitleClip(titleClip);
+});
+
+const createVideoXMLButton = document.querySelector("#create-video-xml");
+const saveFileChangesButton = document.querySelector("#save-file-changes");
+
+createVideoXMLButton.addEventListener("click", createVideoXML);
+saveFileChangesButton.addEventListener("click", () => {
+  saveChangesToFile();
 });

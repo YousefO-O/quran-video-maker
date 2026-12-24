@@ -8,12 +8,23 @@
   </head>
   <body>
     <main>
-      <div id="text-controls">
-        <h2>Text Controls</h2>
-        <select id="surah-select">
-          <option value="-1">السورة</option>
-        </select>
+      <div>
         <div>
+          <button id="settings-toggler" class="closed">Settings</button>
+          <div id="settings-container" class="hidden">
+            <div>
+              <label
+                >Use "UthmanicHafs_v2-0 font" font? (must be installed on your
+                system).<input id="use-quran-font-checkbox" type="checkbox"
+              /></label>
+              <p>
+                If you don't have it installed, download it
+                <a
+                  href="https://cdn.quran.ws/KFGQPC/resources/quran-dev/uthmanic-hafs/UthmanicHafs_v2-0%20font/uthmanic_hafs_v20.ttf"
+                  >here</a
+                >, open the file, and install it.
+              </p>
+            </div>
           <h3>Text Options</h3>
           <div>
             <label
@@ -29,10 +40,16 @@
             </p>
           </div>
         </div>
-        <button id="add-title-clip">أضف النص المحدد</button>
-        <button id="create-video-xml">Create .kdenlive file</button>
-        <a id="download-project" href=""></a>
-        <button id="save-file-changes">save changes to file</button>
+        <div id="controls-container">
+          <h2>Controls</h2>
+          <button id="add-title-clip">أضف النص المحدد</button>
+          <button id="create-video-xml">Create .kdenlive file</button>
+          <a id="download-project" href=""></a>
+          <button id="save-file-changes">save changes to file</button>
+        </div>
+        <select id="surah-select">
+          <option value="-1">السورة</option>
+        </select>
         <div id="ayat" dir="rtl"></div>
       </div>
       <div id="added-text-container"></div>
