@@ -1,5 +1,6 @@
 import { getSettings } from "../settings.js";
 import { setSetting } from "../settings.js";
+import { resetSettings } from "../settings.js";
 
 const settingsContainer = document.querySelector("#settings-container");
 const settingsToggler = document.querySelector("#settings-toggler");
@@ -21,3 +22,23 @@ fadeCheckBox.addEventListener("input", () => {
 fadeDurationInput.addEventListener("input", () =>
   setSetting("fadeDuration", fadeDurationInput.value),
 );
+
+const useQuranFontCheckbox = document.querySelector("#use-quran-font-checkbox");
+useQuranFontCheckbox.addEventListener("click", () => {
+  const newFont = useQuranFontCheckbox.checked ? "quranFont" : "defaultFont";
+  setSetting("font", newFont);
+});
+
+function resetValues() {
+  resetSettings();
+  const settings = getSettings();
+  fadeDurationControl.classList.add("hidden");
+  fadeCheckBox.checked = settings.addFadeEffects;
+  fadeDurationInput.value = settings.fadeDuration;
+  useQuranFontCheckbox.checked = settings.font.name === "quranFont";
+}
+
+resetValues();
+
+const resetSettingsButton = document.querySelector("#reset-settings-button");
+resetSettingsButton.addEventListener("click", resetValues);
