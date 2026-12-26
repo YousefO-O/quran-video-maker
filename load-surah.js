@@ -1,4 +1,4 @@
-import { surahData } from "../surah-data.js";
+import { surahData } from "./surah-data.js";
 import { convertNumberToArabic } from "./converters/number-converter.js";
 
 const ayahEndUnicode = "۝";
