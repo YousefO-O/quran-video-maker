@@ -42,11 +42,12 @@ export async function saveChangesToFile() {
     clipsXML.forEach((clip) => {
       mlt.insertBefore(clip, xml.querySelector("#playlist0"));
     });
-    const entries = createEntries(clipsXML, 2);
+    const filterNumber = [...xml.querySelectorAll("filter")].length;
+    const entries = createEntries(clipsXML, 2, filterNumber);
     entries.forEach((entry) => {
       entry = [...parser.parseFromString(entry, "text/xml").children][0];
-      playlist.appendChild(entry.cloneNode());
-      mainBin.appendChild(entry.cloneNode());
+      playlist.appendChild(entry.cloneNode(true));
+      mainBin.appendChild(entry.cloneNode(true));
     });
     const xmlSerializer = new XMLSerializer();
     const xmlArr = xmlSerializer.serializeToString(xml).split("");

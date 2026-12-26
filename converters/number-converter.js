@@ -12,10 +12,8 @@ const arabicNumbers = {
 };
 
 export function convertNumberToArabic(englishNumber) {
-  console.log(englishNumber, englishNumber.toString());
   if (englishNumber.toString().length === 1)
     return arabicNumbers[Number(englishNumber)];
-  console.log(englishNumber);
   const arabicNumber = englishNumber
     .toString()
     .split("")
