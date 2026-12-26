@@ -4,7 +4,7 @@ const options = {
 };
 
 import { createFadeOut, createFadeIn } from "./create-fade.js";
-import { getSettings } from "../components/settings.js";
+import { getSettings } from "../settings.js";
 import { timeFormatToFrames } from "../converters/time-converter.js";
 
 export default function createEnries(titleClips, videoState, filterNumber) {

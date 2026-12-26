@@ -1,3 +1,6 @@
+import { getSettings } from "../settings.js";
+import { setSetting } from "../settings.js";
+
 const settingsContainer = document.querySelector("#settings-container");
 const settingsToggler = document.querySelector("#settings-toggler");
 settingsToggler.addEventListener("click", () => {
@@ -8,22 +11,13 @@ settingsToggler.addEventListener("click", () => {
 
 const fadeDurationInput = document.querySelector("#fade-duration-input");
 
-const settings = {
-  addFadeEffects: false,
-  useQuranFont: false,
-  fadeDuration: 0,
-};
-
 const fadeCheckBox = document.querySelector("#fade-effects-checkbox");
 const fadeDurationControl = document.querySelector("#fade-duration-control");
 fadeCheckBox.addEventListener("input", () => {
-  settings.addFadeEffects = !settings.addFadeEffects;
+  setSetting("addFadeEffects", !getSettings().addFadeEffects);
   fadeDurationControl.classList.toggle("hidden");
 });
 
-fadeDurationInput.addEventListener(
-  "input",
-  () => (settings.fadeDuration = fadeDurationInput.value),
+fadeDurationInput.addEventListener("input", () =>
+  setSetting("fadeDuration", fadeDurationInput.value),
 );
-
-export const getSettings = () => settings;
