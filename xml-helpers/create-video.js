@@ -1,7 +1,6 @@
 import { getTitleClips } from "../video-xml-controller.js";
 import createTitleClip from "./create-title-clip.js";
 import createEntries from "./create-entries.js";
-
 export async function createVideoXML() {
   const titleClips = getTitleClips();
   if (titleClips.length === 0) return;
@@ -18,6 +17,7 @@ export async function createVideoXML() {
   const entries = createEntries(titleClipsXML, 1);
   const projectXML = `<?xml version='1.0' encoding='utf-8'?>
   <mlt LC_NUMERIC="C" producer="main_bin" version="7.43.0">
+ <profile colorspace="709" description="Vertical HD 30 fps" display_aspect_den="16" display_aspect_num="9" frame_rate_den="1" frame_rate_num="30" height="1920" progressive="1" sample_aspect_den="1" sample_aspect_num="1" width="1080"/>
     ${titleClipsXML}
   <!-- Shouldn't be removed: -->
   <playlist id="playlist0">
