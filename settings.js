@@ -10,6 +10,7 @@ const fonts = {
 };
 
 const defaultSettings = {
+  displayMarkers: true,
   addFadeEffects: false,
   fadeDuration: 5,
   font: fonts["defaultFont"],

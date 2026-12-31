@@ -1,6 +1,7 @@
 import { getSettings } from "../settings.js";
 import { setSetting } from "../settings.js";
 import { resetSettings } from "../settings.js";
+import { loadSurah } from "../load-surah.js";
 
 const settingsContainer = document.querySelector("#settings-container");
 const settingsToggler = document.querySelector("#settings-toggler");
@@ -29,6 +30,16 @@ useQuranFontCheckbox.addEventListener("click", () => {
   setSetting("font", newFont);
 });
 
+const displayMarkersCheckbox = document.querySelector(
+  "#display-markers-checkbox",
+);
+
+function switchSurahDisplay() {
+  setSetting("displayMarkers", displayMarkersCheckbox.checked);
+  loadSurah(null, "switch display");
+}
+displayMarkersCheckbox.addEventListener("input", switchSurahDisplay);
+
 function resetValues() {
   resetSettings();
   const settings = getSettings();
@@ -36,6 +47,8 @@ function resetValues() {
   fadeCheckBox.checked = settings.addFadeEffects;
   fadeDurationInput.value = settings.fadeDuration;
   useQuranFontCheckbox.checked = settings.font.name === "quranFont";
+  displayMarkersCheckbox.checked = settings.displayMarkers;
+  switchSurahDisplay();
 }
 
 resetValues();
